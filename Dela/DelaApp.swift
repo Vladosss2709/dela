@@ -8,6 +8,8 @@ struct DelaApp: App {
     @StateObject private var expenses = ExpenseStore()
     @StateObject private var wishes = WishStore()
     @StateObject private var diary = DiaryStore()
+    @StateObject private var headache = HeadacheStore()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -16,8 +18,12 @@ struct DelaApp: App {
                 .environmentObject(expenses)
                 .environmentObject(wishes)
                 .environmentObject(diary)
+                .environmentObject(headache)
                 .preferredColorScheme(.dark)
                 .tint(Theme.accent)
+                .onChange(of: scenePhase) { phase in
+                    if phase == .active { headache.refreshReminders() }
+                }
         }
     }
 }

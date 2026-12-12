@@ -19,7 +19,8 @@ enum MiniAppRegistry {
         MiniApp(id: "reminders", title: "Дела", icon: "checklist", color: Theme.accent),
         MiniApp(id: "expenses", title: "Траты", icon: "creditcard.fill", color: Theme.indigo),
         MiniApp(id: "wishlist", title: "Хочу", icon: "bookmark.fill", color: Theme.teal),
-        MiniApp(id: "diary", title: "Дневник", icon: "text.book.closed.fill", color: Theme.coral)
+        MiniApp(id: "diary", title: "Дневник", icon: "text.book.closed.fill", color: Theme.coral),
+        MiniApp(id: "headache", title: "Голова", icon: "brain.head.profile", color: Theme.purple)
     ]
 
     @ViewBuilder
@@ -33,6 +34,8 @@ enum MiniAppRegistry {
             WishlistView()
         case "diary":
             DiaryView()
+        case "headache":
+            HeadacheView()
         default:
             Text("Скоро")
         }
